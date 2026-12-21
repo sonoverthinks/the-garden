@@ -12,14 +12,6 @@ export default function Footer() {
           >
             github
           </a>
-          <a
-            href="https://x.com/sonoverthinks"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-ink underline underline-offset-4 decoration-border hover:decoration-ink transition-colors"
-          >
-            x
-          </a>
         </div>
       </div>
     </footer>

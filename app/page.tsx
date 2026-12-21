@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getLatestActivity, getRelativeTime } from "@/lib/github";
+import { getLatestActivity } from "@/lib/github";
 import { getAllPosts } from "@/lib/mdx";
 
 export const dynamic = "force-dynamic";
@@ -97,7 +97,7 @@ export default async function Page() {
                   className="group grid grid-cols-1 sm:grid-cols-[110px_minmax(0,1fr)] gap-1 sm:gap-4 py-2.5 hover:bg-surface px-2 -mx-2 transition-colors"
                 >
                   <span className="font-mono text-xs text-ink-muted pt-0.5">
-                    {getRelativeTime(activity.date)}
+                    {formatDate(activity.date)}
                   </span>
                   <div className="min-w-0">
                     <span className="font-mono text-xs font-medium text-ink group-hover:underline underline-offset-4">
