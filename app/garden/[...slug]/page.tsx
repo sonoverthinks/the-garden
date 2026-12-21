@@ -1,13 +1,20 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { getPostBySlug, getHeadings } from "@/lib/mdx";
+import { getPostBySlug } from "@/lib/mdx";
 import rehypeSlug from "rehype-slug";
 import rehypePrettyCode from "rehype-pretty-code";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
-import GardenStatusTag from "@/app/components/GardenStatusTag";
 import { components } from "@/app/components/MDXComponents";
+
+function formatDate(dateStr?: string) {
+  if (!dateStr) return null;
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toISOString().slice(0, 10);
+}
 
 export default async function GardenPost({
   params,
@@ -19,26 +26,46 @@ export default async function GardenPost({
 
   if (!post) return notFound();
 
-  const headings = getHeadings(post.content);
+  const updatedDate = formatDate(post.meta.lastUpdated || post.meta.date);
 
   return (
-    <>
-      {/* --- CENTER COLUMN: Content (6 cols out of 9) --- */}
-      <article className="md:col-span-6 space-y-8">
-        <header className="space-y-4">
-          <GardenStatusTag dateStr={post.meta.lastUpdated || post.meta.date} />
-          <h1 className="text-6xl font-headline font-extrabold tracking-tight text-primary leading-[1.1]">
+    <article className="min-w-0">
+        <header className="space-y-3 pb-6 mb-8 border-b border-border">
+          <div className="font-mono text-xs text-ink-muted flex flex-wrap items-center gap-1.5">
+            <Link
+              href="/garden"
+              className="hover:text-ink underline underline-offset-4 decoration-border hover:decoration-ink"
+            >
+              garden
+            </Link>
+            {slug.map((segment, index) => (
+              <span key={`${segment}-${index}`} className="flex items-center gap-1.5">
+                <span>/</span>
+                <span className={index === slug.length - 1 ? "text-ink" : ""}>
+                  {segment}
+                </span>
+              </span>
+            ))}
+          </div>
+
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink leading-tight">
             {post.meta.title}
           </h1>
-        </header>
 
-        <div className="prose prose-stone prose-emerald max-w-none">
           {post.meta.description && (
-            <p className="text-xl font-headline italic text-on-surface-variant leading-relaxed">
+            <p className="text-sm text-ink-secondary leading-relaxed">
               {post.meta.description}
             </p>
           )}
 
+          {updatedDate && (
+            <p className="font-mono text-xs text-ink-muted">
+              updated: <span className="text-ink">{updatedDate}</span>
+            </p>
+          )}
+        </header>
+
+        <div className="garden-prose">
           <MDXRemote
             source={post.content}
             components={components}
@@ -51,7 +78,8 @@ export default async function GardenPost({
                   [
                     rehypePrettyCode,
                     {
-                      theme: "github-dark",
+                      theme: "github-light",
+                      keepBackground: false,
                     },
                   ],
                 ],
@@ -60,29 +88,5 @@ export default async function GardenPost({
           />
         </div>
       </article>
-
-      {/* --- RIGHT COLUMN: Table of Contents & Related (3 cols out of 9) --- */}
-      <aside className="md:col-span-3">
-        {/* TOC */}
-        <section className="sticky top-24 p-6 glass-panel rounded-2xl border border-white/40 shadow-xl shadow-primary/5 flex flex-col max-h-[calc(100vh-8rem)]">
-          <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant/60 mb-6 flex-shrink-0">
-            Table of Contents
-          </h3>
-          <nav className="space-y-4 overflow-y-auto custom-scrollbar pr-2">
-            {headings
-              .filter((heading) => heading.level === 2)
-              .map((heading) => (
-                <a
-                  key={heading.id}
-                  href={`#${heading.id}`}
-                  className="block text-sm font-bold text-primary border-l-2 border-secondary-fixed-dim pl-4 transition-colors"
-                >
-                  {heading.text}
-                </a>
-              ))}
-          </nav>
-        </section>
-      </aside>
-    </>
   );
 }

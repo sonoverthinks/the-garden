@@ -3,47 +3,52 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+const NAV_LINKS = [
+  { href: "/", label: "home" },
+  { href: "/garden", label: "garden" },
+  { href: "/projects", label: "projects" },
+  { href: "/instagram", label: "instagram" },
+];
+
 export default function Navbar() {
   const pathname = usePathname();
 
-  const links = [
-    { href: "/", label: "Home" },
-    { href: "/projects", label: "Projects" },
-    { href: "/garden", label: "Garden" },
-    { href: "/instagram", label: "Instagram" },
-  ];
-
   return (
-    <nav className="w-full sticky top-0 z-50 bg-white/70 backdrop-blur-md shadow-sm shadow-emerald-900/5">
-      <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
-        <div className="flex items-center gap-8">
-          <Link href="/">
-            <span className="text-xl font-headline font-bold text-emerald-900">The Botanical Archive</span>
-          </Link>
-          <div className="hidden md:flex gap-6 items-center">
-            {links.map((link) => {
-              const isActive =
-                link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`${
-                    isActive ? "text-emerald-950 border-b-2 border-yellow-400" : "text-emerald-800/70"
-                  } hover:text-emerald-950 pb-1 font-headline tracking-tight leading-relaxed transition-colors duration-300`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </div>
+    <header className="w-full border-b border-border bg-bg">
+      <nav
+        aria-label="Primary"
+        className="max-w-3xl mx-auto px-6 py-4 flex flex-wrap items-baseline justify-between gap-4"
+      >
+        <Link
+          href="/"
+          className="font-mono text-sm font-semibold tracking-tight text-ink hover:underline underline-offset-4"
+        >
+          sonoverthinks
+        </Link>
+
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs">
+          {NAV_LINKS.map((link) => {
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={
+                  isActive
+                    ? "text-ink font-medium underline underline-offset-4 decoration-ink"
+                    : "text-ink-muted hover:text-ink transition-colors"
+                }
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
-        <div className="flex items-center gap-4">
-          <button className="p-2 text-emerald-900 hover:scale-95 duration-200 ease-out">
-            <span className="material-symbols-outlined">search</span>
-          </button>
-        </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

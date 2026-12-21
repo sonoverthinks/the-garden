@@ -1,0 +1,101 @@
+---
+title: "Linux Stack"
+description: "Untangling the kernel, GNU userland, distributions, and the terminal/shell/bash stack that sits on top of them."
+date: "2026-06-23"
+lastUpdated: "2026-06-23"
+---
+
+In the last post, we mapped the operating system landscape and landed on Linux as the dominant Unix-like family. It powers most of the web, all of Android, and the servers behind virtually every cloud platform. But "Linux" is one of the most casually misused words in computing. When someone says "I use Linux," they're actually describing a stack of several distinct pieces — and understanding where one ends and the other begins changes how you think about the whole system.
+
+## The kernel: the real Linux
+
+The kernel is the core of an operating system. It's the layer that sits directly on top of the hardware and manages everything underneath your programs: CPU scheduling, memory allocation, device drivers, file systems, and networking. It's the part that knows how to talk to your disk, your RAM, and your network card.
+
+**Linux is just the kernel.** That's it. Linus Torvalds released it in 1991 as a free, open-source reimplementation of Unix. He wasn't building a full operating system — he was building the engine.
+
+A kernel alone is not a usable system. You can't do anything with just a kernel. You need programs to run on top of it.
+
+## GNU: the other half of the equation
+
+While Torvalds was writing the Linux kernel, a parallel project had been running since 1983. Richard Stallman founded the **GNU Project** with the goal of building a complete, free Unix-like operating system from scratch. By the early 90s, GNU had produced an enormous collection of essential tools — compilers, text editors, file utilities, shells — but was still missing one critical piece: a working kernel.
+
+The GNU kernel project, called **Hurd**, never really took off.
+
+Then Linux appeared.
+
+The combination of the Linux kernel and the GNU userland tools formed a complete, functional, free operating system. This is why purists insist on calling it **GNU/Linux** rather than just Linux — the GNU tools are doing as much work as the kernel itself. When you run `ls`, `cp`, `grep`, `gcc`, or `bash` on a Linux system, you're running GNU software.
+
+The practical result: most of what you interact with day-to-day on a "Linux" system is GNU. The kernel is mostly invisible.
+
+## Distributions: Linux + GNU + everything else
+
+A **Linux distribution** (distro) bundles the Linux kernel, GNU tools, a package manager, a desktop environment (optional), and thousands of other programs into something installable. Ubuntu, Debian, Fedora, Arch, and hundreds of others are all distributions — different opinions on what defaults, package managers, release cycles, and target audiences make sense. The kernel underneath is fundamentally the same.
+
+This is also why the lineage tree from the last post showed Linux branching into so many descendants. The kernel is shared; everything around it varies.
+
+## The terminal, the shell, and bash
+
+Now that we have a running system, how do you actually talk to it?
+
+### The terminal
+
+A **terminal** was originally a physical device — a keyboard and screen (or printer) connected to a mainframe. You typed commands, the mainframe responded. The terminal itself had no computing power; it was just an input/output interface.
+
+Modern systems don't have physical terminals anymore, but the concept persists as **terminal emulators** — programs that simulate a terminal inside a GUI. When you open Terminal on macOS, iTerm2, GNOME Terminal, or Windows Terminal, you're opening a terminal emulator. It gives you a window with a text interface to the system.
+
+The terminal is just the window. It doesn't run your commands. That's the shell's job.
+
+### The shell
+
+A **shell** is a program that reads your commands, interprets them, and passes them to the operating system to execute. It's the command interpreter — the layer between you and the kernel.
+
+When you type `ls -la` and hit enter, the shell is what parses that input, finds the `ls` binary, passes it the `-la` flag, and hands the execution off to the kernel. The shell also handles things like:
+
+- **Pipes** — `ls | grep foo` — connecting the output of one program to the input of another
+- **Redirection** — `command > file.txt` — routing output to a file
+- **Variables and scripting** — loops, conditionals, functions
+- **Globbing** — expanding `*.txt` into a list of matching files
+
+Shells are also Unix programs in their own right, which means they follow the Unix philosophy: text in, text out, composable with everything else.
+
+### Bash
+
+**Bash** (Bourne Again SHell) is the most widely used shell on Linux systems. The name is a pun — it's a rewrite of the original **Bourne Shell** (`sh`), written by Stephen Bourne at Bell Labs in 1979. GNU wrote Bash in 1989 as a free replacement with additional features.
+
+Bash is what most Linux distros ship as the default interactive shell. It's also the default on macOS up until Catalina (10.15), when Apple switched the default to **Zsh** — though Bash is still available.
+
+Other notable shells worth knowing:
+
+- **sh** — the original Bourne Shell; still present on nearly every Unix-like system as a POSIX-compliant baseline
+- **Zsh** — macOS default since Catalina; more features, better completion, highly customizable
+- **Fish** — designed for interactive use with friendly defaults out of the box
+- **Dash** — minimal, fast, POSIX-only; used by Ubuntu as `/bin/sh` for scripts where speed matters
+
+The shell you use interactively and the shell that runs your scripts don't have to be the same. Many people use Zsh day-to-day but write scripts targeting `/bin/sh` for portability.
+
+## Putting it all together
+
+Here's the full picture of what's happening when you open a terminal and run a command:
+
+```
+You
+ │
+ ▼
+Terminal emulator  (iTerm2, GNOME Terminal, etc.) — renders text, captures input
+ │
+ ▼
+Shell  (bash, zsh, etc.) — interprets your command
+ │
+ ▼
+GNU userland tools  (ls, grep, cp, etc.) — the actual programs being run
+ │
+ ▼
+Linux kernel  — manages hardware, memory, processes, file system
+ │
+ ▼
+Hardware
+```
+
+Each layer has a clear job. The terminal handles display. The shell handles interpretation. The GNU tools do the work. The kernel talks to the machine.
+
+When something goes wrong, this mental model tells you where to look. A shell syntax error is a shell problem. A missing binary is a userland problem. A device driver issue is a kernel problem.

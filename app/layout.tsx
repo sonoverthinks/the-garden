@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
-import { Manrope, Newsreader } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import "./globals.css";
 import "katex/dist/katex.min.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: "--font-ibm-plex-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "The Botanical Archive",
-  description: "A nonlinear spatial database for long-term research",
+  title: "Son Dao — The Garden",
+  description: "Plain-text digital garden, notes, and projects by Son Dao.",
 };
 
 export default function RootLayout({
@@ -26,18 +28,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="light">
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en">
       <body
-        className={`${manrope.variable} ${newsreader.variable} bg-background text-on-surface font-body antialiased`}
+        className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} bg-bg text-ink font-sans antialiased min-h-screen flex flex-col`}
       >
         <Navbar />
-        {children}
+        <div className="flex-1">{children}</div>
         <Footer />
       </body>
     </html>

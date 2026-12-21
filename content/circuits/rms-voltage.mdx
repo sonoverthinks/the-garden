@@ -1,0 +1,45 @@
+---
+title: "RMS Voltage"
+description: "Calculating RMS voltage for sine waves, arbitrary waveforms, and discrete samples."
+date: "2026-12-20"
+lastUpdated: "2026-12-20"
+---
+
+For a standard sinusoidal AC waveform, **Root Mean Square (RMS) voltage** is calculated by dividing the peak voltage by $\sqrt{2}$:
+
+$$
+V_{\text{RMS}} = \frac{V_{\text{peak}}}{\sqrt{2}} \approx 0.707 \times V_{\text{peak}}
+$$
+
+The RMS value represents the **equivalent DC voltage** that would deliver the exact same average power (heat) to a resistive load.
+
+---
+
+## 1. Pure Sine Wave Formulas
+
+If you know the peak voltage ($V_{\text{peak}}$) or peak-to-peak voltage ($V_{\text{pp}}$) of a clean sine wave, use these shortcuts:
+
+- **From peak voltage:** $V_{\text{RMS}} = \dfrac{V_{\text{peak}}}{\sqrt{2}} \approx 0.7071 \times V_{\text{peak}}$
+- **From peak-to-peak voltage:** $V_{\text{RMS}} = \dfrac{V_{\text{pp}}}{2\sqrt{2}} \approx 0.3536 \times V_{\text{pp}}$
+
+![Sine wave showing peak voltage, and RMS voltage](https://res.cloudinary.com/dz2ur1rtv/image/upload/v1797814960/q9otkng3by057miwmqct.jpg)
+
+> **Example:** A standard US residential outlet is rated at **$120\text{ V}_{\text{RMS}}$**. Its actual peak voltage is $120 \times \sqrt{2} \approx 169.7\text{ V}$, swinging from $+170\text{ V}$ to $-170\text{ V}$ ($340\text{ V}_{\text{pp}}$).
+
+## 2. Any Periodic Waveform (Integral Method)
+
+The name **Root-Mean-Square** describes the exact mathematical steps in reverse order: **Square** the voltage function (so negative halves become positive), take the **Mean** (average) over one period $T$, and take the square **Root**:
+
+$$
+V_{\text{RMS}} = \sqrt{\frac{1}{T} \int_{0}^{T} [v(t)]^2 \, dt}
+$$
+
+Use this general formula whenever a waveform is **not** a pure sine wave—such as square waves, triangle waves, or distorted signals.
+
+## 3. Discrete Samples (Oscilloscopes & Digital Meters)
+
+When measuring a signal digitally with $n$ equally spaced voltage samples ($v_1, v_2, \dots, v_n$) over one full cycle, the integral becomes a sum:
+
+$$
+V_{\text{RMS}} = \sqrt{\frac{v_1^2 + v_2^2 + \dots + v_n^2}{n}}
+$$

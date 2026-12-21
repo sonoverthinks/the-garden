@@ -1,0 +1,80 @@
+---
+title: "The World of Operating Systems"
+description: "A practical map of where Unix came from, what makes something truly Unix, and why it still matters when you're sitting at a terminal today."
+date: "2026-06-11"
+lastUpdated: "2026-06-11"
+---
+
+Every time you type `du -sh *` in a terminal — whether you're on a Mac, an Ubuntu server, or a FreeBSD box — the same command works. That's not an accident. It's the result of a philosophy, a legal trademark, and about fifty years of history. Let me break it down.
+
+## Two families rule the world
+
+Modern operating systems split into two major lineages.
+
+The **Microsoft NT family** covers everything from Windows XP through Windows 11. It's built on the NT kernel, a proprietary hybrid design with no Unix heritage. It's its own thing.
+
+Then there's the **Unix family**, and this is where it gets interesting, because "Unix" is both a specific historical system _and_ a whole ecosystem of descendants that never share exactly the same codebase.
+
+## Where Unix came from
+
+Unix was born at Bell Labs in **1969**. Ken Thompson, Dennis Ritchie, and others built it as a reaction to the complexity of the Multics project they'd been working on through the mid-60s. The goal was the opposite of complexity: a small, clean system built from composable parts.
+
+That thinking crystallized into three rules that still define how Unix-influenced systems are designed today:
+
+- **Write programs that do one thing and do it well.**
+- **Write programs that work together.**
+- **Write programs to handle text streams, because that is a universal interface.**
+
+These aren't just guidelines. They're the reason `grep`, `awk`, `sort`, and `du` can be chained together with pipes into something neither program "knew" about. The whole is greater than the sum of its parts — by design.
+
+## What "Unix" actually means today
+
+Here's where people get confused. Today, _UNIX_ is a **trademark** owned by a global consortium called **The Open Group**. They maintain a set of standards called the **Single UNIX Specification (SUS)**, and they will certify an operating system as fully Unix compliant if it passes their conformance tests.
+
+This creates a meaningful distinction:
+
+### Certified Unix
+
+These operating systems paid for and passed the tests. They are legally allowed to call themselves "UNIX":
+
+- **macOS** — certified since 10.5 Leopard
+- **IBM AIX**
+- **HP-UX**
+- **Oracle Solaris**
+
+If you see UNIX written in all-caps on a product page, it means something specific.
+
+### Unix-like operating systems
+
+These systems follow Unix conventions and the **POSIX standard** (the IEEE's portable API spec that underpins Unix compatibility), but are not certified — either because they chose not to be, or because certification costs money and doesn't change how the software actually works.
+
+- **Linux** (the kernel) — the foundation of Android, most web servers, and virtually all cloud infrastructure
+- **GNU/Linux distributions** — Ubuntu, Debian, Fedora, Arch, and hundreds of others
+- **The BSDs** — FreeBSD, OpenBSD, NetBSD — actually descended from original Unix source code out of UC Berkeley
+- **Android** — Linux-based, Unix-like at the kernel level
+
+The practical difference between certified and Unix-like is mostly legal. For daily use, a command that works on macOS will almost certainly work on Ubuntu.
+
+## The lineage at a glance
+
+```
+Bell Labs Unix (1969)
+├── BSD (UC Berkeley) ──────► FreeBSD, OpenBSD, NetBSD
+│                             └── Darwin (macOS core)
+├── System V ───────────────► AIX, HP-UX, Solaris
+└── Linux (1991, Torvalds) ──► Ubuntu, Debian, Fedora, Android, ...
+```
+
+Linux wasn't derived from Unix source code — Linus Torvalds wrote it from scratch as a free reimplementation. That's why it can be open source without licensing issues, and why it's everywhere.
+
+## Why `du` works everywhere
+
+`du` — disk usage — is a POSIX-standardized utility. Any system aiming for POSIX compliance ships it. That includes every certified Unix, every mainstream Linux distro, and macOS. The Single UNIX Specification and POSIX together form the floor that keeps the ecosystem interoperable across decades and vendors.
+
+The text stream philosophy plays a role too. Because `du` outputs plain text, you can pipe it into `sort -h`, `grep`, or anything else. You don't need a special GUI or API. The universal interface is still just text.
+
+---
+
+That's the map. Two families, one philosophy, a trademark that separates the certified from the compatible, and a lineage that traces back to a handful of engineers at Bell Labs who decided that simple and composable beats powerful and monolithic.
+
+Every terminal session you open is downstream of that decision.

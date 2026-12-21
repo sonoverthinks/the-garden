@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getGardenTree } from "@/lib/mdx";
 import FileTree from "@/app/components/FileTree";
 
@@ -9,21 +10,25 @@ export default function GardenLayout({
   const tree = getGardenTree();
 
   return (
-    <div className="max-w-[1600px] mx-auto px-8 pt-8 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 items-start relative">
-      {/* --- LEFT COLUMN: Directory --- */}
-      <aside className="md:col-span-3 sticky top-24 h-[calc(100vh-8rem)] flex flex-col gap-8 custom-scrollbar overflow-y-auto pr-4">
-        <section className="space-y-4">
-          <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant/60 px-2">Knowledge Tree</h3>
+    <div className="relative max-w-3xl mx-auto px-6 py-12 min-h-[calc(100vh-10rem)]">
+      <aside className="hidden xl:block absolute top-12 bottom-12 right-full mr-8 w-48">
+        <div className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto pr-4 border-r border-border">
+          <div className="flex items-baseline justify-between mb-3">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              Directory
+            </span>
+            <Link
+              href="/garden"
+              className="font-mono text-xs text-ink-muted hover:text-ink underline underline-offset-4 decoration-border hover:decoration-ink"
+            >
+              index
+            </Link>
+          </div>
           <FileTree tree={tree} />
-        </section>
+        </div>
       </aside>
 
-      {/* --- CENTER & RIGHT COLUMNS (Injected via children) --- */}
-      {/* 9 columns total for children wrapper, allowing it to contain its own 6-col + 3-col split if needed,
-          or simple flex layout inside child component */}
-      <div className="md:col-span-9 grid grid-cols-1 md:grid-cols-9 gap-8">
-        {children}
-      </div>
+      <div className="min-w-0">{children}</div>
     </div>
   );
 }

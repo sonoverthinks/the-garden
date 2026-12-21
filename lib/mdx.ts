@@ -1,7 +1,6 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import GithubSlugger from "github-slugger";
 
 const contentDirectory = path.join(process.cwd(), "content");
 
@@ -112,23 +111,4 @@ export function getGardenTree(): TreeNode[] {
   }
 
   return tree;
-}
-
-/**
- * Helper to extract headings for TOC using Regex
- */
-export function getHeadings(source: string) {
-  const headingLines = source
-    .split("\n")
-    .filter((line) => line.match(/^#{1,3}\s/));
-
-  const slugger = new GithubSlugger();
-
-  return headingLines.map((raw) => {
-    const text = raw.replace(/^#{1,3}\s/, "");
-    const level = raw.match(/^#{1,3}/)?.[0].length;
-    const id = slugger.slug(text);
-
-    return { text, level, id };
-  });
 }
