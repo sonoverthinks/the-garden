@@ -1,0 +1,59 @@
+---
+title: "Capacitors in Series vs. Parallel"
+description: "Comparing series and parallel capacitor behavior on a 5V breadboard, and the RC math behind swapping a 100 Ω resistor for 10 kΩ."
+date: "2026-12-22"
+lastUpdated: "2026-12-22"
+---
+
+On a 5V breadboard with a push button, a $100\,\mu\text{F}$ electrolytic capacitor, a resistor, and a green LED ($V_f \approx 2\text{ V}$), wiring the capacitor in **series** versus **parallel** completely changes how the LED behaves.
+
+## Series vs. Parallel Behavior
+
+| Feature                         | Series (`5V → Cap → R → LED → GND`)                  | Parallel (`5V → Btn → [Cap ∥ (R + LED)] → GND`)           |
+| :------------------------------ | :--------------------------------------------------- | :-------------------------------------------------------- |
+| **Power ON / Button Held**      | LED flashes bright, then fades to off while powered. | LED stays lit as long as the button is held.              |
+| **Power OFF / Button Released** | Nothing happens (no discharge path).                 | LED fades out smoothly as the capacitor drains.           |
+| **Capacitor Role**              | **DC Blocker:** Stops steady current once charged.   | **Energy Reservoir:** Stores charge, then powers the LED. |
+
+- **Series (DC Blocking):** An uncharged capacitor starts at $0\text{ V}$ and initially acts like a closed wire, letting current rush through the LED. As charge builds on its plates, the capacitor's voltage rises and opposes the $5\text{ V}$ supply. Once it reaches roughly $3\text{ V}$ (leaving only $2\text{ V}$ for the LED), current stops and the LED turns off.
+- **Parallel (Energy Storage):** Holding the button powers the LED and charges the capacitor to $5\text{ V}$ simultaneously. Releasing the button disconnects the $5\text{ V}$ rail, and the capacitor discharges through the resistor and LED to ground until its voltage drops below the LED's ~$2\text{ V}$ threshold.
+
+---
+
+## Swapping 100 Ω for 10 kΩ: The Math
+
+In the parallel fade-out circuit, the discharge rate is governed by the RC time constant:
+
+$$\tau = R \times C$$
+
+After one time constant ($1\tau$), the capacitor's voltage drops by ~63% (from $5\text{ V}$ down to ~$1.85\text{ V}$). Because a green LED cuts off around $2\text{ V}$, the visible fade ends right around $1\tau$.
+
+With a $100\,\mu\text{F}$ ($100 \times 10^{-6}\text{ F}$) capacitor:
+
+- **$100\,\Omega$ resistor:**
+  $$\tau = 100\,\Omega \times (100 \times 10^{-6}\text{ F}) = 0.01\text{ s} \text{ (10 ms)}$$
+  Too fast for the human eye to track—releasing the button looks like an instant shutoff.
+
+- **$10\text{ k}\Omega$ resistor:**
+  $$\tau = 10{,}000\,\Omega \times (100 \times 10^{-6}\text{ F}) = 1.0\text{ s}$$
+  Increasing resistance by $100\times$ stretches the discharge by $100\times$, producing a clear ~1-second fade-out.
+
+---
+
+## Understanding $i = C \frac{dv}{dt}$
+
+Both breadboard behaviors come directly from the fundamental capacitor equation:
+
+$$i = C \frac{dv}{dt}$$
+
+- **$i$** — current flowing through the capacitor (Amps)
+- **$C$** — capacitance, or how much charge it holds per volt (Farads)
+- **$\frac{dv}{dt}$** — how fast the voltage across the capacitor is changing over time (Volts per second)
+
+Unlike a resistor ($I = V/R$), a capacitor doesn't care how _high_ the voltage is—it only produces current when the voltage is **changing**:
+
+- **Steady voltage ($\frac{dv}{dt} = 0 \implies i = 0$):** Once the capacitor finishes charging and its voltage stops changing, current drops to zero. That is why the **series** LED goes dark even while the $5\text{ V}$ supply is still on—steady DC is blocked.
+- **No instant voltage jumps:** For voltage to change instantaneously ($\frac{dv}{dt} \to \infty$), the equation would require infinite current, which is physically impossible. When you release the button in the **parallel** setup, the capacitor refuses to drop from $5\text{ V}$ to $0\text{ V}$ instantly—instead, it pushes current out through the resistor and LED so the voltage decays smoothly.
+- **Larger $C$ means slower change:** Rearranging to $\frac{dv}{dt} = \frac{i}{C}$ shows that for a given current, a larger capacitor changes voltage more slowly—which is why bigger capacitors hold voltage steadier and create longer fades.
+
+In series, this makes a capacitor a **DC blocker / AC coupler**. In parallel, it makes it a **charge reservoir** for smoothing, decoupling, and RC timing.

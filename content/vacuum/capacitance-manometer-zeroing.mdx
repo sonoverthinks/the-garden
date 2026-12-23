@@ -1,0 +1,48 @@
+---
+title: "How Capacitance Manometers Work (and What Zeroing Actually Does)"
+description: "The parallel-plate capacitor physics behind vacuum pressure measurement, signal conversion, and why zero-adjusting only fixes offset—not span."
+date: "2026-12-22"
+lastUpdated: "2026-12-22"
+---
+
+A capacitance manometer is a precision vacuum pressure gauge built around the exact same physics as a basic parallel-plate capacitor:
+
+$$C = \frac{\varepsilon A}{d}$$
+
+Instead of storing energy in a circuit, it uses microscopic changes in plate spacing ($d$) to measure how hard gas molecules are pushing inside a vacuum chamber.
+
+## The Signal Chain: Pressure to Voltage
+
+Inside the sensor head, a thin, tensioned metal diaphragm separates the process chamber from a sealed ultra-high-vacuum reference cavity containing a fixed electrode.
+
+1. **Gas pushes the diaphragm:** Because the reference side is sealed near $0\text{ Torr}$, chamber gas can only **push** the diaphragm inward—never pull it. As the chamber pumps back down, the diaphragm's own mechanical spring tension returns it to its flat resting position.
+2. **Distance changes capacitance:** Pushing the diaphragm closer to the fixed electrode shrinks $d$ by nanometers, increasing capacitance ($C$).
+3. **Bridge & linearization:** Because $C \propto 1/d$ is non-linear, an internal AC bridge circuit measures the tiny capacitance shift, linearizes the curve, and converts it into a clean **$0\text{–}10\text{ V}$ DC** output.
+4. **Controller scaling:** The system controller maps that voltage linearly to the gauge's full-scale range—for example, on a $10\text{ Torr}$ gauge, $1\text{ V} = 1\text{ Torr}$; on a $1\text{ Torr}$ gauge, $1\text{ V} = 100\text{ mTorr}$.
+
+Because the diaphragm only responds to the physical force of molecules hitting it, capacitance manometers are **gas-independent**—unlike thermal (Pirani) or ionization gauges, their readings don't shift when switching between different process gases.
+
+---
+
+## Why Manometers Drift
+
+Even when heated to prevent condensation, the diaphragm's resting position slowly shifts over time due to:
+
+- **Thermal cycling** and mechanical stress from repeated venting and pumping.
+- **Trace byproduct deposition** on the diaphragm face, adding microscopic mass and tension.
+- **Component aging** in the internal sensing electronics.
+
+When the resting gap ($d_0$) shifts by even a fraction of a micron, the resting capacitance ($C_0$) no longer matches the factory baseline. At deep base vacuum, the gauge may output a small residual voltage—reading, for example, `+1.5 mTorr` or `-0.8 mTorr` instead of zero.
+
+---
+
+## What "Zeroing" Actually Accomplishes
+
+Running a zero adjust at deep base vacuum (confirmed well below the manometer's resolution by a high-vacuum gauge) resets the sensor's **electronic baseline offset**.
+
+| Adjustment      | What It Changes                                                      | What It Fixes                                         |
+| :-------------- | :------------------------------------------------------------------- | :---------------------------------------------------- |
+| **Zero Adjust** | Shifts the **y-intercept** (records current $C_0$ as `0 V = 0 Torr`) | Baseline offset drift at base vacuum                  |
+| **Span / Gain** | Changes the **slope** (mV per mTorr)                                 | Linearity error from a physically stiffened diaphragm |
+
+Zeroing subtracts a fixed offset from all future readings, bringing base vacuum back to `0.000 Torr`. It does **not** correct span error—if heavy buildup has physically stiffened the diaphragm so it flexes less per mTorr, the gauge will read zero at base vacuum while still reading inaccurately at process pressure.
